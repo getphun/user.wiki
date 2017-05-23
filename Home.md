@@ -36,12 +36,22 @@ Modul ini hanya menyimpan data user terbatas, yaitu `id`, `name`, `fullname`, da
 
 Service `user` juga memiliki beberapa method yang mungkin digunakan dalam aplikasi seperti di bawah:
 
+1. [$login](#login)
+1. [$session](#session)
 1. [genPassword](#genpasswordpassword)
 1. [isLogin](#islogin)
 1. [loginById](#loginbyiduser_id)
 1. [loginByCred](#loginbycredname-password)
 1. [logout](#logout)
 1. [testPassword](#testpasswordplain-hashed)
+
+### $login
+
+Adalah short-hand, atau alternative untuk memanggil fungsi [`isLogin`](#islogin).
+
+### $session
+
+Adalah dynamic property yang mengembalikan session user yang sedang login.
 
 ### genPassword($password)
 
