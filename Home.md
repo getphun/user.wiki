@@ -36,6 +36,13 @@ Modul ini hanya menyimpan data user terbatas, yaitu `id`, `name`, `fullname`, da
 
 Service `user` juga memiliki beberapa method yang mungkin digunakan dalam aplikasi seperti di bawah:
 
+1. [genPassword](#genpasswordpassword)
+1. [isLogin](#islogin)
+1. [loginById](#loginbyiduser_id)
+1. [loginByCred](#loginbycredname-password)
+1. [logout](#logout)
+1. [testPassword](#testpasswordplain-hashed)
+
 ### genPassword($password)
 
 Menggenerasi hash password. Type hash inilah satu-satunya type hash yang dikenali oleh service user saat authentikasi user.
@@ -51,10 +58,14 @@ $pass = $this->user->genPassword('123456');
 
 ### isLogin()
 
-Adalah fungsi untuk mengecek jika ada online user atau tidak.
+Adalah fungsi untuk mengecek jika ada online user atau tidak. Alternatif dari fungsi ini juga bisa memanggil dynamic method `login` seperti `$this->user->login`.
 
 ```php
 if( $this->user->isLogin() ){
+    // do something
+}
+
+if( $this->user->login ){
     // do something
 }
 ```
@@ -91,4 +102,16 @@ Adalah fungsi untuk menghapus session user dan cookie.
 ```php
 if( $this->user->isLogin() )
     $this->user->logout();
+```
+
+### testPassword($plain, $hashed)
+
+Fungsi untuk mengetest jika password plain cocok dengan password yang sudah di hash.
+
+```php
+/**
+ * @param string $plain Password yang belum di hash, atau yang disubmit user
+ * @param string $hashed Password yang sudah di hash, atau yang ada di DB
+ * @return boolean true jika cocok, false jika tidak
+ */
 ```
